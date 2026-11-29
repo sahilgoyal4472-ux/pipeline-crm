@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", ready: true },
   { href: "/contacts", label: "Contacts", ready: true },
   { href: "/deals", label: "Deals", ready: true },
-  { href: "/tasks", label: "Tasks", ready: false },
+  { href: "/tasks", label: "Tasks", ready: true },
 ] as const;
 
 export function AppNav() {

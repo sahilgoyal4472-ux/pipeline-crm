@@ -112,3 +112,52 @@ export function formatShortDate(iso: string | Date | null): string {
     year: "numeric",
   }).format(date);
 }
+
+export const TASK_STATUSES = [
+  { value: "TODO", label: "To do", badgeClass: "bg-slate-100 text-slate-700" },
+  {
+    value: "IN_PROGRESS",
+    label: "In progress",
+    badgeClass: "bg-blue-50 text-blue-800",
+  },
+  {
+    value: "DONE",
+    label: "Done",
+    badgeClass: "bg-emerald-50 text-emerald-800",
+  },
+  {
+    value: "CANCELLED",
+    label: "Cancelled",
+    badgeClass: "bg-zinc-100 text-zinc-600",
+  },
+] as const;
+
+export type TaskStatusValue = (typeof TASK_STATUSES)[number]["value"];
+
+export const TASK_PRIORITIES = [
+  { value: "LOW", label: "Low", badgeClass: "bg-slate-100 text-slate-600" },
+  {
+    value: "MEDIUM",
+    label: "Medium",
+    badgeClass: "bg-amber-50 text-amber-800",
+  },
+  { value: "HIGH", label: "High", badgeClass: "bg-rose-50 text-rose-800" },
+] as const;
+
+export type TaskPriorityValue = (typeof TASK_PRIORITIES)[number]["value"];
+
+/**
+ * Determine whether an open task (TODO or IN_PROGRESS) is past its due date.
+ */
+export function isTaskOverdue(
+  dueAt: string | Date | null,
+  status: TaskStatusValue,
+  now: Date = new Date()
+): boolean {
+  if (!dueAt) return false;
+  if (status === "DONE" || status === "CANCELLED") return false;
+  const due = typeof dueAt === "string" ? new Date(dueAt) : dueAt;
+  if (Number.isNaN(due.getTime())) return false;
+  return due.getTime() < now.getTime();
+}
+
